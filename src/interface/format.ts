@@ -10,8 +10,15 @@ function formateur(l: Langue, options: Intl.NumberFormatOptions): Intl.NumberFor
   return f;
 }
 
-/** Évite « -0 » quand un petit négatif s'arrondit à zéro. */
-const net = (x: number, decimales: number) => (Math.abs(x) < 0.5 * 10 ** -decimales ? 0 : x);
+/**
+ * Prépare un nombre à l'arrondi d'affichage. Un taux de 53,305 % doit toujours
+ * donner 53,31 %, même si le calcul en virgule flottante donne 53,3049999 %.
+ * Évite aussi « -0 » quand un petit négatif s'arrondit à zéro.
+ */
+export const net = (x: number, decimales: number) => {
+  const y = x + Math.sign(x) * 10 ** -(decimales + 3);
+  return Math.abs(y) < 0.5 * 10 ** -decimales ? 0 : y;
+};
 
 export const dollars = (x: number, l: Langue, decimales = 0) =>
   formateur(l, { style: "currency", currency: "CAD", currencyDisplay: "narrowSymbol", minimumFractionDigits: decimales, maximumFractionDigits: decimales }).format(net(x, decimales));

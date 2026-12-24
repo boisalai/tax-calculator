@@ -104,6 +104,7 @@ export function Detail({ t, langue, x, bareme, fichier, revenus, options, voirBa
         </div>
       )}
       <div className="detail-suite">
+        {x.complet && (
         <section>
           <h3>{d.additionnel}</h3>
           <ChampMontant etiquette={d.montantAdditionnel} valeur={plus} langue={langue} onChange={setPlus} />
@@ -127,6 +128,7 @@ export function Detail({ t, langue, x, bareme, fichier, revenus, options, voirBa
           </table>
           {additionnels.some((a) => a.impot !== null && a.impot < -0.005) && <p className="aide">{d.negatif}</p>}
         </section>
+        )}
         <section>
           <h3>{d.annees}</h3>
           <table className="calcul">

@@ -8,7 +8,7 @@ import { ChampMontant } from "./ChampMontant";
 import { Detail } from "./Detail";
 import { Drapeau } from "./Drapeau";
 import { ecrireLien, optionsDe, revenusDe, type Mode, type Saisie } from "./etat";
-import { dollars, dollarsCourts, pourcent } from "./format";
+import { dollars, dollarsCourts, net, pourcent } from "./format";
 import { Annees, Choix } from "./Choix";
 import type { ColonneTri, Langue, Textes } from "./textes";
 
@@ -92,12 +92,16 @@ export function Comparer({ t, langue, bareme, fichier, saisie, modifier, annees,
     if (revenuReel <= 0 || comparables.length === 0) return t.resumeVide;
     const ordre = [...comparables].sort((a, b) => a.x.impot - b.x.impot);
     const [bas, haut] = [ordre[0]!, ordre.at(-1)!];
-    return t.resume(
-      t.resumeRevenu[saisie.mode](dollars(revenuReel, langue)),
+    const revenu = t.resumeRevenu[saisie.mode](dollars(revenuReel, langue));
+    const absents = JURIDICTIONS.filter((j) => !comparables.some((l) => l.j === j)).map((j) => NOMS[j][langue]);
+    if (haut.x.impot < 0.5 && absents.length === 0) return t.resumeNul(revenu);
+    const phrase = t.resume(
+      revenu,
       dollars(bas.x.impot, langue), bas.nom,
       dollars(haut.x.impot, langue), haut.nom,
       dollars(haut.x.impot - bas.x.impot, langue),
     );
+    return absents.length ? phrase + t.resumeSans(absents.join(", ")) : phrase;
   })();
 
   const changerMode = (mode: Mode) =>
@@ -115,7 +119,7 @@ export function Comparer({ t, langue, bareme, fichier, saisie, modifier, annees,
   };
 
   const exporter = () => {
-    const nb = (v: number | null, d: number) => (v === null ? t.np : langue === "fr" ? v.toFixed(d).replace(".", ",") : v.toFixed(d));
+    const nb = (v: number | null, d: number) => (v === null ? t.np : langue === "fr" ? net(v, d).toFixed(d).replace(".", ",") : net(v, d).toFixed(d));
     const s = langue === "fr" ? ";" : ",";
     const table = [
       [saisie.annee, ...COLONNES.slice(1).map((c) => t.colonnes[c])],

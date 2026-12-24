@@ -115,7 +115,9 @@ describe("valeurs non publiées", () => {
     const x = calculer("ab", b27, r);
     expect(x).toMatchObject({ complet: false, nonPublie: ["creditDet", "imrProvincial"] });
     expect(tauxMarginal("ab", b27, r, OPTIONS_USUELLES, "divDet")).toBeNull();
-    expect(tauxMarginal("ab", b27, r, OPTIONS_USUELLES, "gains")).not.toBeNull();
+    // Le crédit inconnu peut effacer l'impôt sur les autres revenus : leur taux est inconnu aussi.
+    expect(tauxMarginal("ab", b27, r, OPTIONS_USUELLES, "gains")).toBeNull();
+    expect(tauxMarginal("ab", b27, revenu({ autres: 50_000 }), OPTIONS_USUELLES, "gains")).not.toBeNull();
     expect(calculer("ab", b26, r).complet).toBe(true);
     expect(calculer("ab", b27, revenu({ autres: 50_000 })).complet).toBe(true);
   });

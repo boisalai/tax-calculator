@@ -32,6 +32,8 @@ const fr = {
   resume: (r: string, bas: string, nomBas: string, haut: string, nomHaut: string, ecart: string) =>
     `Avec ${r}, l'impôt va de ${bas} (${nomBas}) à ${haut} (${nomHaut}). L'écart est de ${ecart}.`,
   resumeRevenu: { imposable: (x: string) => `${x} de revenu imposable`, types: (x: string) => `${x} de revenus` },
+  resumeNul: (r: string) => `Avec ${r}, il n'y a d'impôt à payer nulle part.`,
+  resumeSans: (noms: string) => ` Non comparés, faute de taux publiés : ${noms}.`,
   resumeVide: "Entrez un revenu pour comparer les provinces.",
   curseur: "Revenu imposable : glissez pour changer le montant",
   aideCurseur: "Glissez le repère rouge ou cliquez dans une bande.",
@@ -209,6 +211,8 @@ const en: Textes = {
   resume: (r, bas, nomBas, haut, nomHaut, ecart) =>
     `With ${r}, tax ranges from ${bas} (${nomBas}) to ${haut} (${nomHaut}). The gap is ${ecart}.`,
   resumeRevenu: { imposable: (x) => `${x} of taxable income`, types: (x) => `${x} of income` },
+  resumeNul: (r) => `With ${r}, there is no tax to pay anywhere.`,
+  resumeSans: (noms) => ` Not compared, because their rates are not published: ${noms}.`,
   resumeVide: "Enter an income to compare provinces.",
   curseur: "Taxable income: drag to change the amount",
   aideCurseur: "Drag the red marker or click inside a band.",

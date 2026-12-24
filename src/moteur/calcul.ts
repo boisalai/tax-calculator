@@ -314,6 +314,8 @@ export function impotAdditionnel(
 export function tauxMarginal(j: Juridiction, b: Bareme, r: Revenus, o: Options, type: TypeRevenu): number | null {
   const credit = type === "divDet" ? "creditDet" : type === "divNonDet" ? "creditNonDet" : null;
   if (credit && (b.federal[credit] === null || b.provinces[j][credit] === null)) return null;
+  // Un crédit inconnu peut changer l'impôt sur tous les revenus, pas seulement sur les dividendes.
+  if (!calculer(j, b, r, o).complet) return null;
   const pas = 0.01;
   return impotAdditionnel(j, b, r, o, type, pas) / pas;
 }
