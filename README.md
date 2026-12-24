@@ -1,86 +1,88 @@
-# Impôt des particuliers au Canada
+# Personal income tax in Canada
 
-Un calculateur qui compare l'impôt sur le revenu dans les 13 provinces et territoires, pour 2026 et 2027. En français et en anglais.
+A calculator that compares income tax across the 13 provinces and territories, for 2026 and 2027. In French and in English.
 
-**Utiliser le calculateur : <https://boisalai.github.io/tax-calculator/>**
+**Use the calculator: <https://boisalai.github.io/tax-calculator/>**
 
-Ce prototype ne constitue pas un avis fiscal ou juridique. Il donne une estimation pour une personne seule.
+This prototype is not tax or legal advice. It gives an estimate for a single person.
 
-## Ce qu'il fait
+## What it does
 
-- **Comparer** : l'impôt, le revenu après impôt, le taux moyen et les quatre taux marginaux de chaque province, côte à côte. On glisse le repère rouge pour changer le revenu.
-- **Revenus par type** : salaire, intérêts, gains en capital, dividendes, déductions et cotisations salariales.
-- **Détail** : chaque étape du calcul, au cent près, et l'effet d'un revenu de plus.
-- **Barèmes** : tous les paliers combinés d'une province, à imprimer.
-- **Courbes** : jusqu'à quatre provinces sur un même graphique.
-- **Paramètres** : la liste de toutes les valeurs, avec leur source officielle.
+- **Compare**: the tax, after-tax income, average rate and four marginal rates of each province, side by side. Drag the red marker to change the income.
+- **Income by type**: salary, interest, capital gains, dividends, deductions and payroll contributions.
+- **Details**: every step of the calculation, to the cent, and the effect of extra income.
+- **Brackets**: all the combined brackets of a province, ready to print.
+- **Curves**: up to four provinces on the same chart.
+- **Parameters**: the list of all values, with their official source.
 
-Tout se passe dans le navigateur. Aucune donnée n'est envoyée.
+Everything runs in the browser. No data is sent anywhere.
 
-## La règle des sources
+## The source rule
 
-Tous les paramètres et toutes les règles viennent de publications gouvernementales : lois, formulaires et pages des gouvernements. Rien n'est présumé.
+All parameters and all rules come from government publications: laws, forms and government web pages. Nothing is assumed.
 
-- Chaque ligne du CSV donne le document et son adresse.
-- Un test refuse la publication si une adresse n'est pas celle d'un site gouvernemental. La liste des domaines admis est dans `src/moteur/sources-officielles.ts`.
-- Quand aucune source officielle ne donne une valeur, la case reste vide. Le site affiche alors « n. p. », pour « non publié », et n'applique pas la règle.
-- Les tables de KPMG servent seulement de contrôle, dans `tests/controle-externe.test.ts`. Elles ne sont jamais une source.
+- Each row of the CSV gives the document and its address.
+- A test blocks publication if an address is not that of a government site. The list of accepted domains is in `src/moteur/sources-officielles.ts`.
+- When no official source gives a value, the cell stays empty. The site then shows "n.p.", for "not published", and does not apply the rule.
+- The KPMG tables are only used as a check, in `tests/controle-externe.test.ts`. They are never a source.
 
-## Mettre à jour les paramètres
+## Updating the parameters
 
-Tout le calcul vient d'un seul fichier : [`public/parametres.csv`](public/parametres.csv).
+The whole calculation comes from a single file: [`public/parametres.csv`](public/parametres.csv).
 
-### Pour soi, dans le navigateur
+### For yourself, in the browser
 
-1. Ouvrir l'onglet **Paramètres** et télécharger le CSV.
-2. Le modifier dans Excel, LibreOffice ou Numbers.
-3. L'importer dans le même onglet. Le site vérifie le fichier et montre les écarts.
+1. Open the **Parameters** tab and download the CSV.
+2. Edit it in Excel, LibreOffice or Numbers.
+3. Import it in the same tab. The site checks the file and shows the differences.
 
-Le fichier reste dans le navigateur. Un bouton remet les valeurs du site.
+The file stays in the browser. A button restores the site's values.
 
-### Pour tout le monde
+### For everyone
 
-1. Remplacer `public/parametres.csv` dans ce dépôt. Sur GitHub : ouvrir le dossier `public`, puis « Add file » et « Upload files ».
-2. Une action GitHub vérifie le fichier, lance les tests et publie le site. Cela prend quelques minutes.
-3. Si le fichier contient une erreur, le site en ligne ne change pas. L'onglet « Actions » dit quelle ligne corriger.
+1. Replace `public/parametres.csv` in this repository. On GitHub: open the `public` folder, then "Add file" and "Upload files".
+2. A GitHub action checks the file, runs the tests and publishes the site. This takes a few minutes.
+3. If the file contains an error, the live site does not change. The "Actions" tab says which line to fix.
 
-### Format du fichier
+### File format
 
-| Colonne | Contenu |
+The column names are in French. Do not translate them.
+
+| Column | Content |
 | --- | --- |
-| `cle` | Nom du paramètre dans le calcul. Ne pas le changer. |
-| `libelle`, `label` | Description en français et en anglais |
-| `unite` | `%`, `$` ou `date` |
-| `2026`, `2027`, … | Une colonne par année |
-| `source` | Nom du document officiel |
-| `url` | Son adresse. S'il y en a plusieurs, les séparer par une espace. |
+| `cle` | Name of the parameter in the calculation. Do not change it. |
+| `libelle`, `label` | Description in French and in English |
+| `unite` | Unit: `%`, `$` or `date` |
+| `2026`, `2027`, … | One column per year |
+| `source` | Name of the official document |
+| `url` | Its address. If there are several, separate them with a space. |
 
-- Le séparateur est le point-virgule. La décimale est une virgule ou un point.
-- Un taux s'écrit en pourcentage : `5,05` pour 5,05 %.
-- Pour une nouvelle année, ajouter une colonne dont le titre est l'année, comme `2028`. Le site l'affiche tout seul.
-- Une case vide veut dire « non publié ». C'est permis pour les crédits pour dividendes, les réductions pour faible revenu et l'impôt minimum. Ailleurs, c'est une erreur.
-- La ligne `miseAJour` donne la date de la dernière vérification.
+- The separator is the semicolon. The decimal mark is a comma or a point.
+- A rate is written as a percentage: `5.05` for 5.05%.
+- For a new year, add a column whose title is the year, such as `2028`. The site displays it automatically.
+- An empty cell means "not published". This is allowed for dividend tax credits, low-income reductions and the minimum tax. Anywhere else, it is an error.
+- The `miseAJour` row gives the date of the last check.
 
-## Travailler sur le code
+## Working on the code
 
-Il faut Node.js 24.
+Node.js 24 is required.
 
 ```bash
 npm install
-npm run dev            # site local
-npm test               # tous les tests
-npm run verifier-csv   # vérifie seulement le CSV
-npm run build          # construit le site dans dist/
+npm run dev            # local site
+npm test               # all tests
+npm run verifier-csv   # checks the CSV only
+npm run build          # builds the site in dist/
 ```
 
-Le site utilise React, TypeScript et Vite. Le calcul est dans `src/moteur`, sans dépendance à l'interface.
+The site uses React, TypeScript and Vite. The calculation is in `src/moteur`, with no dependency on the interface. The code and comments are in French.
 
-## Limites
+## Limitations
 
-Le calcul ne compte pas les crédits pour conjoint, enfants, âge, pension ou frais médicaux, ni les prestations. Au Québec, il ne compte pas la cotisation au Fonds des services de santé ni la prime d'assurance médicaments. L'onglet **Méthode** donne la liste complète, l'ordre du calcul et les cas où deux sources se contredisent.
+The calculation does not count the credits for a spouse, children, age, pension or medical expenses, nor any benefits. In Quebec, it does not count the health services fund contribution or the prescription drug insurance premium. The **Method** tab gives the full list, the order of the calculation and the cases where two sources contradict each other.
 
-## Crédits
+## Credits
 
-- Code écrit avec l'aide de Claude (Anthropic).
-- Drapeaux : Wikimedia Commons, domaine public.
-- Police Archivo : licence SIL Open Font License 1.1.
+- Code written with the help of Claude (Anthropic).
+- Flags: Wikimedia Commons, public domain.
+- Archivo font: SIL Open Font License 1.1.
