@@ -81,6 +81,14 @@ The site uses React, TypeScript and Vite. The calculation is in `src/moteur`, wi
 
 The calculation does not count the credits for a spouse, children, age, pension or medical expenses, nor any benefits. In Quebec, it does not count the health services fund contribution or the prescription drug insurance premium. The **Method** tab gives the full list, the order of the calculation and the cases where two sources contradict each other.
 
+## How it was made
+
+This project was built with Claude Opus 5.6, using a single prompt and one follow-up message, quoted here as written:
+
+> Créer une application web hébergé comme github page présentant une application comme https://www.eytaxcalculators.com/en/2026-personal-tax-calculator.html mais en beaucoup mieux pour les fiscalites canadiens. Ajoutes les drapeaux des provinces. Possibilitéde mettre à jour le calculateur via un fichier csv.
+
+> Surtout, les paramètres et les règles de calculs doivent provenir de sources officielles, jamais présumés.
+
 ## Credits
 
 - Code written with the help of Claude (Anthropic).
